@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Data Mahasiswa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ===== FORM ===== -->
+  <form [formGroup]="formMahasiswa" (ngSubmit)="simpanData()">
+
+    <ion-item>
+      <ion-input label="Nama" labelPlacement="floating" formControlName="nama"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="NIM" labelPlacement="floating" formControlName="nim"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-select label="Jurusan" labelPlacement="floating" formControlName="jurusan">
+        <ion-select-option value="TI">TI</ion-select-option>
+        <ion-select-option value="SI">SI</ion-select-option>
+        <ion-select-option value="DKV">DKV</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-input type="email" label="Email" labelPlacement="floating" formControlName="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea label="Alamat" labelPlacement="floating" formControlName="alamat"></ion-textarea>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Simpan
+    </ion-button>
+
+  </form>
+
+
+  <!-- ===== LIST OUTPUT ===== -->
+  <ion-list class="ion-margin-top">
+
+    <ion-item *ngFor="let mhs of dataMahasiswa">
+
+      <ion-label>
+        <h2>{{ mhs.nama }}</h2>
+        <p>NIM: {{ mhs.nim }}</p>
+        <p>Jurusan: {{ mhs.jurusan }}</p>
+        <p>Email: {{ mhs.email }}</p>
+        <p>Alamat: {{ mhs.alamat }}</p>
+      </ion-label>
+
+      <ion-button fill="clear" color="primary" (click)="editData(mhs)">
+        <ion-icon name="create"></ion-icon>
+      </ion-button>
+
+      <ion-button fill="clear" color="danger" (click)="hapusData(mhs.id)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
